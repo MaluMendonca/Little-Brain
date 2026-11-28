@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Little Brain: acompanhe um coelhinho aprendendo por reforço, por meio de Q-Learning.">
+  <title>Little Brain • Um bichinho que aprende</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Little Brain, voltar ao começo">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>little<span class="brand-heavy">brain</span><span class="brand-dot">.</span></span>
+      </a>
+      <div class="header-right">
+        <span class="header-label"><span class="live-dot"></span> LABORATÓRIO INTERATIVO</span>
+        <a class="header-link" href="#como-funciona">Como funciona <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> EXPERIMENTO 001 <span class="eyebrow-separator">/</span> REINFORCEMENT LEARNING</div>
+          <h1>Uma mente pequena.<br><em>Uma grande descoberta.</em></h1>
+          <p>Este coelhinho não sabe onde está a comida. Ele vai errar, explorar, esbarrar em obstáculos e descobrir o caminho sozinho, uma tentativa de cada vez.</p>
+          <div class="hero-tags"><span>🧠 Q-Learning</span><span>🐰 Tentativa e erro</span><span>📈 Aprendizado ao vivo</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><span class="float-spark spark-one">✧</span><span class="float-spark spark-two">✳</span><div class="rabbit-circle"><span class="rabbit">🐰</span></div><span class="carrot-float">🥕</span><span class="art-caption">mini cérebro, grandes ideias <span>↗</span></span></div>
+      </section>
+
+      <section class="intro-row" aria-label="Introdução ao experimento">
+        <div class="section-title"><span class="section-index">01 /</span><span>O experimento</span></div>
+        <div class="intro-hint">Controle o treinamento e veja a inteligência surgir no mapa.</div>
+      </section>
+
+      <section class="lab-grid">
+        <div class="workspace card">
+          <div class="card-heading">
+            <div>
+              <span class="kicker">MUNDO DO COELHINHO</span>
+              <h2>O jardim <span class="mini-flower" aria-hidden="true">✿</span></h2>
+            </div>
+            <span id="statusBadge" class="status-badge status-waiting"><span class="status-dot"></span> Aguardando</span>
+          </div>
+          <div class="garden-stage">
+            <div class="garden-corner garden-corner-top" aria-hidden="true">✦</div>
+            <div id="board" class="board" role="img" aria-label="Jardim 9 por 9 com um coelho, uma cenoura e arbustos. O coelho aprenderá a chegar à cenoura."></div>
+            <div class="garden-corner garden-corner-bottom" aria-hidden="true">✳</div>
+          </div>
+          <div class="garden-legend">
+            <span><span class="legend-icon">🐰</span> Aprendiz</span>
+            <span><span class="legend-icon">🥕</span> Recompensa</span>
+            <span><span class="legend-swatch hedge"></span> Obstáculo</span>
+            <span><span class="legend-swatch trail"></span> Caminho percorrido</span>
+          </div>
+          <div class="action-strip">
+            <button id="trainBtn" type="button" class="btn btn-primary"><span id="trainIcon" aria-hidden="true">▶</span><span id="trainLabel">Começar treinamento</span></button>
+            <button id="oneBtn" type="button" class="btn btn-soft" title="Executa exatamente um episódio">+ 1 episódio</button>
+            <button id="replayBtn" type="button" class="btn btn-outline" title="Veja o melhor caminho do modelo atual">▶ Ver o que aprendeu</button>
+          </div>
+          <div class="control-foot">
+            <div class="speed-control"><label for="speed">Velocidade <span id="speedName">Normal</span></label><div class="slider-line"><span aria-hidden="true">🐢</span><input type="range" id="speed" min="1" max="5" value="3" step="1" aria-label="Velocidade do treinamento"><span aria-hidden="true">⚡</span></div></div>
+            <button id="resetBtn" type="button" class="reset-button" title="Apagar o aprendizado e recomeçar"><span aria-hidden="true">↺</span> Recomeçar do zero</button>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="metrics-grid">
+            <div class="metric-card metric-peach"><span class="metric-label">EPISÓDIOS</span><div id="episodeValue" class="metric-value">0</div><span class="metric-detail">tentativas realizadas</span><span class="metric-accent" aria-hidden="true">↗</span></div>
+            <div class="metric-card metric-mint"><span class="metric-label">TAXA DE SUCESSO</span><div id="successValue" class="metric-value">0<span class="metric-unit">%</span></div><span class="metric-detail">últimos 50 episódios</span><span class="metric-accent" aria-hidden="true">✳</span></div>
+            <div class="metric-card metric-blue"><span class="metric-label">RECOMPENSA MÉDIA</span><div id="rewardValue" class="metric-value">—</div><span class="metric-detail">últimos 50 episódios</span></div>
+            <div class="metric-card metric-lilac"><span class="metric-label">EXPLORAÇÃO (ε)</span><div id="epsilonValue" class="metric-value">100<span class="metric-unit">%</span></div><span class="metric-detail">chance de tentar algo novo</span></div>
+          </div>
+
+          <div class="brain-card card">
+            <div class="brain-card-top"><div><span class="kicker">POR DENTRO DO CÉREBRO</span><h2>O que ele está pensando? <span aria-hidden="true">💭</span></h2></div><div class="brain-illustration" aria-hidden="true">🧠</div></div>
+            <p>Para cada posição, o coelhinho aprende quais movimentos parecem mais promissores.</p>
+            <div class="q-bars" id="qBars">
+              <div class="q-row"><span>↑ Cima</span><div class="bar-track"><div class="bar-fill"></div></div><strong>0.0</strong></div>
+              <div class="q-row"><span>→ Direita</span><div class="bar-track"><div class="bar-fill"></div></div><strong>0.0</strong></div>
+              <div class="q-row"><span>↓ Baixo</span><div class="bar-track"><div class="bar-fill"></div></div><strong>0.0</strong></div>
+              <div class="q-row"><span>← Esquerda</span><div class="bar-track"><div class="bar-fill"></div></div><strong>0.0</strong></div>
+            </div>
+            <div class="brain-note"><span class="note-star">✦</span><span id="brainNote">Por enquanto, todas as opções parecem iguais. É hora de explorar!</span></div>
+          </div>
+          <div class="tiny-note"><span aria-hidden="true">✻</span> Nenhum caminho está programado. A política surge das recompensas recebidas pelo agente.</div>
+        </aside>
+      </section>
+
+      <section class="analysis" id="evolucao">
+        <div class="section-header"><div><span class="section-index">02 /</span><h2>Aprender também é <em>errar.</em></h2><p>Acompanhe a evolução real dos episódios, sem resultados inventados.</p></div><button id="exportBtn" type="button" class="btn btn-outline export-btn">↓ Exportar CSV</button></div>
+        <div class="analysis-grid">
+          <div class="chart-card card"><div class="chart-head"><span class="kicker">CURVA DE APRENDIZADO</span><div class="chart-legend"><span><i class="line-icon reward-line"></i> Recompensa média</span><span><i class="line-icon success-line"></i> Sucesso (%)</span></div></div><div class="chart-wrap"><canvas id="learningChart" role="img" aria-label="Gráfico de recompensa média e taxa de sucesso ao longo dos episódios"></canvas></div><p class="chart-footnote">Médias móveis de até 20 episódios. O resultado varia conforme a exploração.</p></div>
+          <div class="journal-card card"><span class="kicker">DIÁRIO DE DESCOBERTAS</span><h3>Últimas tentativas <span aria-hidden="true">✎</span></h3><div id="journal" class="journal"><div class="journal-placeholder">O diário está vazio. Dê o primeiro passo e veja o que acontece. <span>✧</span></div></div></div>
+        </div>
+      </section>
+
+      <section class="comparison" id="comparacao">
+        <div class="section-header comparison-header"><div><span class="section-index">03 /</span><h2>Antes <em>vs.</em> depois.</h2><p>O mesmo ponto de partida, duas formas muito diferentes de decidir.</p></div><button id="compareBtn" type="button" class="btn btn-primary btn-compare">↗ Atualizar comparação</button></div>
+        <div class="comparison-grid">
+          <article class="compare-card before-card"><div class="compare-top"><div><span class="compare-tag">01 — PRIMEIRA TENTATIVA</span><h3>Sem experiência</h3></div><span class="compare-emoji" aria-hidden="true">🌱</span></div><div id="beforeBoard" class="mini-board" role="img" aria-label="Trajeto da primeira tentativa do coelho"></div><div id="beforeResult" class="compare-result">Treine um episódio para registrar a primeira tentativa.</div></article>
+          <article class="compare-card after-card"><div class="compare-top"><div><span class="compare-tag">02 — POLÍTICA ATUAL</span><h3>Depois de aprender</h3></div><span class="compare-emoji" aria-hidden="true">✨</span></div><div id="afterBoard" class="mini-board" role="img" aria-label="Trajeto da política atual do coelho"></div><div id="afterResult" class="compare-result">Vamos descobrir se ele aprende a encontrar a cenoura?</div></article>
+        </div>
+        <p class="comparison-disclaimer">A primeira tentativa usa exploração; a segunda usa a política aprendida, sem exploração. Em alguns momentos a IA ainda pode falhar, e isso faz parte do experimento.</p>
+      </section>
+
+      <section class="explainer" id="como-funciona"><div class="section-header"><div><span class="section-index">04 /</span><h2>O segredo é a <em>recompensa.</em></h2><p>O Little Brain usa Q-Learning, um algoritmo clássico de aprendizado por reforço.</p></div></div><div class="step-grid"><article class="step-card"><span class="step-number">01</span><span class="step-art" aria-hidden="true">👀</span><h3>Observar</h3><p>O coelho identifica sua posição no tabuleiro. Ela é o <strong>estado</strong> atual.</p></article><article class="step-card"><span class="step-number">02</span><span class="step-art" aria-hidden="true">🧭</span><h3>Escolher</h3><p>Ele tenta subir, descer ou ir para os lados, equilibrando exploração e aprendizado.</p></article><article class="step-card"><span class="step-number">03</span><span class="step-art" aria-hidden="true">🥕</span><h3>Receber feedback</h3><p>Encontrar a cenoura dá pontos; esbarrar e demorar têm penalidades.</p></article><article class="step-card"><span class="step-number">04</span><span class="step-art" aria-hidden="true">🧠</span><h3>Melhorar</h3><p>Ele atualiza sua tabela Q e passa a preferir movimentos com maior retorno esperado.</p></article></div><div class="formula-card"><div><span class="kicker">A REGRA DE ATUALIZAÇÃO</span><div class="formula">Q(s,a) ← Q(s,a) + α [r + γ max Q(s',a') − Q(s,a)]</div></div><p><strong>α</strong> define o quanto ele aprende com cada experiência; <strong>γ</strong> indica quanto valoriza recompensas futuras. Não há rede neural neste protótipo. É Q-Learning tabular.</p></div></section>
+    </main>
+    <footer class="footer"><div class="footer-brand">little<strong>brain.</strong> <span>✳</span></div><span>Um laboratório para ver a curiosidade virar aprendizado.</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
