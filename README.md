@@ -5,7 +5,6 @@
 
   **Um bichinho virtual que aprende com as próprias experiências.**
 
-  [![Python](https://img.shields.io/badge/Python-FFBFEF?style=for-the-badge&logo=python&logoColor=000000)](https://www.python.org/)
   [![Reinforcement Learning](https://img.shields.io/badge/Reinforcement%20Learning-FFBFEF?style=for-the-badge&logoColor=000000)](https://www.ibm.com/br-pt/think/topics/reinforcement-learning)
   [![Q-Learning](https://img.shields.io/badge/Q--Learning-FFBFEF?style=for-the-badge&logoColor=000000)](https://huggingface.co/learn/deep-rl-course/unit2/q-learning)
 </div>
